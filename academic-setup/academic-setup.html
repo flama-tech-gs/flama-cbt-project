@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Academic Setup | Principal Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../css/styles.css" />
+    <link rel="stylesheet" href="./css/academic-setup.css" />
+  </head>
+  <body>
+    <div class="dashboard">
+      <aside class="sidebar" id="principalSidebar">
+        <div class="sidebar-top">
+          <div class="logo-area">
+            <img src="../assets/logo.png" alt="Mobayo Academic logo" />
+            <div>
+              <h2>Mobayo Academic</h2>
+              <p>...Knowledge, Discipline, Excellence...</p>
+            </div>
+          </div>
+          <nav aria-label="Principal navigation">
+            <a href="../overview.html" class="nav-link"
+              ><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a
+            >
+            <a href="../data-analysis.html" class="nav-link"
+              ><i data-lucide="chart-no-axes-column-increasing"></i
+              ><span>Data Analysis</span></a
+            >
+            <a href="../exam-control/exam-control.html" class="nav-link"
+              ><i data-lucide="book-check"></i><span>Exam Control</span></a
+            >
+            <a href="../student-scores.html" class="nav-link"
+              ><i data-lucide="podium"></i><span>Student Scores</span></a
+            >
+            <a href="../student-reports/student-reports.html" class="nav-link"
+              ><i data-lucide="clipboard-check"></i
+              ><span>Student Reports</span></a
+            >
+            <a href="../theory.html" class="nav-link"
+              ><i data-lucide="book-open-check"></i><span>Theory</span></a
+            >
+            <a href="../broadcasts/broadcasts.html" class="nav-link"
+              ><i data-lucide="megaphone"></i><span>Broadcasts</span></a
+            >
+            <a href="../students/students.html" class="nav-link"
+              ><i data-lucide="users"></i><span>Students</span></a
+            >
+            <a href="../teachers/teachers.html" class="nav-link"
+              ><i data-lucide="graduation-cap"></i><span>Teachers</span></a
+            >
+            <a href="../departments/departments.html" class="nav-link"
+              ><i data-lucide="building-2"></i><span>Departments</span></a
+            >
+            <a
+              href="./academic-setup.html"
+              class="nav-link active"
+              aria-current="page"
+              ><i data-lucide="calendar-days"></i><span>Academic Setup</span></a
+            >
+            <a
+              href="../submitted-questions/submitted-questions.html"
+              class="nav-link"
+              ><i data-lucide="file-text"></i
+              ><span>Submitted Questions</span></a
+            >
+            <a href="../profile.html" class="nav-link"
+              ><i data-lucide="circle-user-round"></i><span>Profile</span></a
+            >
+          </nav>
+        </div>
+        <button class="logout-btn" type="button">
+          <i data-lucide="log-out"></i>Logout
+        </button>
+      </aside>
+      <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+      <main class="main-content academic-main">
+        <header class="page-header academic-header">
+          <div class="page-title">
+            <button
+              class="menu-toggle"
+              id="menuToggle"
+              type="button"
+              aria-label="Open navigation"
+              aria-controls="principalSidebar"
+              aria-expanded="false"
+            >
+              <i data-lucide="menu"></i>
+            </button>
+            <div>
+              <h1>Academic Setup</h1>
+              <p>
+                Manage sessions, terms, classes and subjects for the school.
+              </p>
+            </div>
+          </div>
+          <div class="page-actions">
+            <button class="primary-btn" id="createPrimaryBtn" type="button">
+              <i data-lucide="plus"></i><span>Create Session</span>
+            </button>
+            <div class="principal-profile">
+              <div class="principal-avatar">
+                <img src="../assets/image.png" alt="Principal" /><span
+                  class="online-dot"
+                ></span>
+              </div>
+              <div class="principal-details">
+                <h4>Dr. Bankole Okonjo</h4>
+                <p>School Principal</p>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div class="academic-content">
+          <div
+            class="academic-tabs"
+            role="tablist"
+            aria-label="Academic setup sections"
+          >
+            <button
+              class="academic-tab active"
+              id="sessionsTab"
+              role="tab"
+              aria-selected="true"
+              aria-controls="sessionsPanel"
+              data-tab="sessions"
+            >
+              Sessions &amp; Terms
+            </button>
+            <button
+              class="academic-tab"
+              id="classesTab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="classesPanel"
+              data-tab="classes"
+            >
+              Classes
+            </button>
+            <button
+              class="academic-tab"
+              id="subjectsTab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="subjectsPanel"
+              data-tab="subjects"
+            >
+              Subjects
+            </button>
+          </div>
+
+          <section class="academic-stats" aria-label="Academic summary">
+            <article class="academic-stat">
+              <span>Current Session</span
+              ><strong id="currentSessionStat">2026/2027</strong
+              ><small>Active now</small>
+            </article>
+            <article class="academic-stat">
+              <span>Current Term</span
+              ><strong id="currentTermStat">First Term</strong
+              ><small>Ends 18 Dec 2026</small>
+            </article>
+            <article class="academic-stat">
+              <span>Classes</span><strong>18</strong
+              ><small>6 levels, 3 arms each</small>
+            </article>
+            <article class="academic-stat">
+              <span>Subjects</span><strong>23</strong
+              ><small>Across 6 departments</small>
+            </article>
+          </section>
+
+          <section
+            class="tab-panel"
+            id="sessionsPanel"
+            role="tabpanel"
+            aria-labelledby="sessionsTab"
+          >
+            <div class="section-heading">
+              <h2>Academic Sessions</h2>
+              <span id="sessionCount">3 sessions</span>
+            </div>
+            <div id="sessionList" class="session-list">
+              <article
+                class="session-card current-session"
+                data-session="2026/2027"
+              >
+                <div class="session-card-top">
+                  <div>
+                    <h3>
+                      2026/2027 Session
+                      <span class="status-pill current">Current</span>
+                    </h3>
+                    <p>14 Sep 2026 – 23 Jul 2027 <b>•</b> 3 terms</p>
+                  </div>
+                  <div class="session-actions">
+                    <button class="soft-btn edit-session" type="button">
+                      <i data-lucide="pencil"></i>Edit
+                    </button>
+                  </div>
+                </div>
+                <div class="term-grid">
+                  <div class="term-card term-current">
+                    <div>
+                      <h4>First Term</h4>
+                      <span class="status-pill current">Current</span>
+                    </div>
+                    <p>14 Sep 2026 – 18 Dec 2026</p>
+                    <small>Ends in 4 weeks</small>
+                  </div>
+                  <div class="term-card">
+                    <div>
+                      <h4>Second Term</h4>
+                      <span class="status-pill upcoming">Upcoming</span>
+                    </div>
+                    <p>11 Jan 2027 – 02 Apr 2027</p>
+                  </div>
+                  <div class="term-card">
+                    <div>
+                      <h4>Third Term</h4>
+                      <span class="status-pill upcoming">Upcoming</span>
+                    </div>
+                    <p>26 Apr 2027 – 23 Jul 2027</p>
+                  </div>
+                </div>
+              </article>
+              <article class="session-card" data-session="2025/2026">
+                <div class="session-card-top">
+                  <div>
+                    <h3>
+                      2025/2026 Session
+                      <span class="status-pill completed">Completed</span>
+                    </h3>
+                    <p>15 Sep 2025 – 24 Jul 2026 <b>•</b> 3 terms</p>
+                  </div>
+                  <div class="session-actions">
+                    <button class="outline-btn set-current" type="button">
+                      Set as Current</button
+                    ><button class="soft-btn edit-session" type="button">
+                      <i data-lucide="pencil"></i>Edit
+                    </button>
+                  </div>
+                </div>
+                <div class="term-grid">
+                  <div class="term-card">
+                    <div>
+                      <h4>First Term</h4>
+                      <span class="status-pill completed">Completed</span>
+                    </div>
+                    <p>15 Sep 2025 – 19 Dec 2025</p>
+                  </div>
+                  <div class="term-card">
+                    <div>
+                      <h4>Second Term</h4>
+                      <span class="status-pill completed">Completed</span>
+                    </div>
+                    <p>12 Jan 2026 – 03 Apr 2026</p>
+                  </div>
+                  <div class="term-card">
+                    <div>
+                      <h4>Third Term</h4>
+                      <span class="status-pill completed">Completed</span>
+                    </div>
+                    <p>27 Apr 2026 – 24 Jul 2026</p>
+                  </div>
+                </div>
+              </article>
+              <article class="session-card" data-session="2024/2025">
+                <div class="session-card-top">
+                  <div>
+                    <h3>
+                      2024/2025 Session
+                      <span class="status-pill completed">Completed</span>
+                    </h3>
+                    <p>16 Sep 2024 – 25 Jul 2025 <b>•</b> 3 terms</p>
+                  </div>
+                  <div class="session-actions">
+                    <button class="outline-btn set-current" type="button">
+                      Set as Current</button
+                    ><button class="soft-btn edit-session" type="button">
+                      <i data-lucide="pencil"></i>Edit
+                    </button>
+                  </div>
+                </div>
+                <div class="term-grid">
+                  <div class="term-card">
+                    <div>
+                      <h4>First Term</h4>
+                      <span class="status-pill completed">Completed</span>
+                    </div>
+                    <p>16 Sep 2024 – 20 Dec 2024</p>
+                  </div>
+                  <div class="term-card">
+                    <div>
+                      <h4>Second Term</h4>
+                      <span class="status-pill completed">Completed</span>
+                    </div>
+                    <p>13 Jan 2025 – 04 Apr 2025</p>
+                  </div>
+                  <div class="term-card">
+                    <div>
+                      <h4>Third Term</h4>
+                      <span class="status-pill completed">Completed</span>
+                    </div>
+                    <p>28 Apr 2025 – 25 Jul 2025</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section
+            class="tab-panel"
+            id="classesPanel"
+            role="tabpanel"
+            aria-labelledby="classesTab"
+            hidden
+          >
+            <div class="section-heading">
+              <div>
+                <h2>Classes</h2>
+                <p>
+                  Manage the class levels and arms available in your school.
+                </p>
+              </div>
+              <button
+                class="primary-btn create-item"
+                data-kind="class"
+                type="button"
+              >
+                <i data-lucide="plus"></i>Add Class
+              </button>
+            </div>
+            <div class="setup-table-wrap">
+              <table class="setup-table">
+                <thead>
+                  <tr>
+                    <th>Class</th>
+                    <th>Level</th>
+                    <th>Students</th>
+                    <th>Class Teacher</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="classesTable">
+                  <tr>
+                    <td><strong>JSS 1A</strong></td>
+                    <td>Junior Secondary</td>
+                    <td>42</td>
+                    <td>Mr. Samuel Okon</td>
+                    <td><span class="status-pill current">Active</span></td>
+                    <td>
+                      <button class="table-edit" type="button">Edit</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>JSS 2A</strong></td>
+                    <td>Junior Secondary</td>
+                    <td>38</td>
+                    <td>Mrs. Ngozi Eze</td>
+                    <td><span class="status-pill current">Active</span></td>
+                    <td>
+                      <button class="table-edit" type="button">Edit</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>JSS 3B</strong></td>
+                    <td>Junior Secondary</td>
+                    <td>35</td>
+                    <td>Mr. David James</td>
+                    <td><span class="status-pill current">Active</span></td>
+                    <td>
+                      <button class="table-edit" type="button">Edit</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>SSS 1A</strong></td>
+                    <td>Senior Secondary</td>
+                    <td>31</td>
+                    <td>Mrs. Amina Bello</td>
+                    <td><span class="status-pill current">Active</span></td>
+                    <td>
+                      <button class="table-edit" type="button">Edit</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section
+            class="tab-panel"
+            id="subjectsPanel"
+            role="tabpanel"
+            aria-labelledby="subjectsTab"
+            hidden
+          >
+            <div class="section-heading">
+              <div>
+                <h2>Subjects</h2>
+                <p>Manage subjects taught across the school's departments.</p>
+              </div>
+              <button
+                class="primary-btn create-item"
+                data-kind="subject"
+                type="button"
+              >
+                <i data-lucide="plus"></i>Add Subject
+              </button>
+            </div>
+            <div class="subject-toolbar">
+              <label class="subject-search"
+                ><i data-lucide="search"></i
+                ><input
+                  id="subjectSearch"
+                  type="search"
+                  placeholder="Search subjects or departments..." /></label
+              ><select id="departmentFilter" aria-label="Filter by department">
+                <option value="all">All Departments</option>
+                <option>Science</option>
+                <option>Mathematics</option>
+                <option>Arts</option>
+                <option>Languages</option>
+                <option>Social Science</option>
+                <option>Vocational &amp; Technical</option>
+              </select>
+            </div>
+            <div class="subject-grid" id="subjectGrid">
+              <article class="subject-card" data-department="Science">
+                <div class="subject-icon">
+                  <i data-lucide="flask-conical"></i>
+                </div>
+                <div>
+                  <h3>Biology</h3>
+                  <p>Science Department</p>
+                  <small>JSS 1 – SSS 3</small>
+                </div>
+                <button class="table-edit" type="button">Edit</button>
+              </article>
+              <article class="subject-card" data-department="Science">
+                <div class="subject-icon"><i data-lucide="atom"></i></div>
+                <div>
+                  <h3>Physics</h3>
+                  <p>Science Department</p>
+                  <small>SSS 1 – SSS 3</small>
+                </div>
+                <button class="table-edit" type="button">Edit</button>
+              </article>
+              <article class="subject-card" data-department="Science">
+                <div class="subject-icon"><i data-lucide="test-tube"></i></div>
+                <div>
+                  <h3>Chemistry</h3>
+                  <p>Science Department</p>
+                  <small>SSS 1 – SSS 3</small>
+                </div>
+                <button class="table-edit" type="button">Edit</button>
+              </article>
+              <article class="subject-card" data-department="Mathematics">
+                <div class="subject-icon"><i data-lucide="calculator"></i></div>
+                <div>
+                  <h3>Mathematics</h3>
+                  <p>Mathematics Department</p>
+                  <small>JSS 1 – SSS 3</small>
+                </div>
+                <button class="table-edit" type="button">Edit</button>
+              </article>
+              <article class="subject-card" data-department="Languages">
+                <div class="subject-icon"><i data-lucide="languages"></i></div>
+                <div>
+                  <h3>English Language</h3>
+                  <p>Languages Department</p>
+                  <small>JSS 1 – SSS 3</small>
+                </div>
+                <button class="table-edit" type="button">Edit</button>
+              </article>
+              <article class="subject-card" data-department="Arts">
+                <div class="subject-icon"><i data-lucide="palette"></i></div>
+                <div>
+                  <h3>Fine Arts</h3>
+                  <p>Arts Department</p>
+                  <small>JSS 1 – SSS 3</small>
+                </div>
+                <button class="table-edit" type="button">Edit</button>
+              </article>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <div class="academic-modal-backdrop" id="academicModal" aria-hidden="true">
+      <section
+        class="academic-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+      >
+        <div class="modal-heading">
+          <div>
+            <span class="modal-kicker">ACADEMIC CONFIGURATION</span>
+            <h2 id="modalTitle">Create Academic Session</h2>
+          </div>
+          <button
+            class="modal-close"
+            id="closeAcademicModal"
+            type="button"
+            aria-label="Close dialog"
+          >
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <form id="academicForm">
+          <div class="form-field" id="sessionField">
+            <label for="sessionName">Session name</label
+            ><input
+              id="sessionName"
+              name="sessionName"
+              placeholder="e.g. 2027/2028"
+              required
+            />
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="startDate">Start date</label
+              ><input type="date" id="startDate" name="startDate" required />
+            </div>
+            <div class="form-field">
+              <label for="endDate">End date</label
+              ><input type="date" id="endDate" name="endDate" required />
+            </div>
+          </div>
+          <div class="form-field" id="itemNameField" hidden>
+            <label for="itemName">Name</label
+            ><input id="itemName" name="itemName" placeholder="Enter name" />
+          </div>
+          <div class="form-field" id="itemDetailField" hidden>
+            <label for="itemDetail">Additional detail</label
+            ><input
+              id="itemDetail"
+              name="itemDetail"
+              placeholder="e.g. Department or class level"
+            />
+          </div>
+          <p class="form-feedback" id="formFeedback" aria-live="polite"></p>
+          <div class="modal-actions">
+            <button class="outline-btn" id="cancelAcademicModal" type="button">
+              Cancel</button
+            ><button class="primary-btn" type="submit" id="saveAcademicBtn">
+              Save Session
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+    <div
+      class="toast-message"
+      id="academicToast"
+      role="status"
+      aria-live="polite"
+    ></div>
+    <script src="../js/sidebar-nav.js"></script>
+    <script src="./js/academic-setup.js"></script>
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>

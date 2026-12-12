@@ -209,6 +209,24 @@
           <section class="profile-card">
             <div class="profile-image">
               <img id="principalProfileImage" alt="Principal Profile" />
+              <div class="profile-image-upload">
+                <input
+                  type="file"
+                  id="principalImageUpload"
+                  accept=".png,.jpg,.jpeg,image/png,image/jpeg"
+                  aria-describedby="principalImageUploadHint principalImageUploadError"
+                />
+                <label for="principalImageUpload">Choose a new photo</label>
+                <p id="principalImageUploadHint">
+                  PNG or JPG, up to 2MB. Preview only; changes are not saved.
+                </p>
+                <p
+                  id="principalImageUploadError"
+                  class="profile-image-upload__error"
+                  role="alert"
+                  hidden
+                ></p>
+              </div>
             </div>
 
             <div class="profile-details-grid">

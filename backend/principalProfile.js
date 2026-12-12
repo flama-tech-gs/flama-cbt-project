@@ -4,6 +4,7 @@ const API_BASE =
     window.FLAMA_API_BASE || (["localhost", "127.0.0.1"].includes(window.location.hostname) || window.location.hostname.endsWith(".localhost") ? `${window.location.protocol}//${window.location.hostname}:5000/api` : "https://flama.onrender.com/api");
 
 const TOKEN_KEY = "principalAccessToken";
+let principalImagePreviewUrl = null;
 
 function unwrapApiResponse(result) {
     let value = result;
@@ -138,8 +139,49 @@ function renderPrincipal(principal) {
         formatDate(principal.appointedAt)
     );
 
-    setImage("principalHeaderImage", principal.profileImage);
-    setImage("principalProfileImage", principal.profileImage);
+    const profileImage = principalImagePreviewUrl || principal.profileImage;
+    setImage("principalHeaderImage", profileImage);
+    setImage("principalProfileImage", profileImage);
+}
+
+function initializePrincipalImagePreview() {
+    const input = document.getElementById("principalImageUpload");
+    const error = document.getElementById("principalImageUploadError");
+    const allowedTypes = ["image/png", "image/jpeg"];
+    const allowedExtensions = /\.(png|jpe?g)$/i;
+    const maxBytes = 2 * 1024 * 1024;
+
+    input?.addEventListener("change", () => {
+        const file = input.files?.[0];
+        if (!file) return;
+
+        if (
+            !allowedTypes.includes(file.type) ||
+            !allowedExtensions.test(file.name)
+        ) {
+            input.value = "";
+            error.textContent = "Choose a PNG or JPG image.";
+            error.hidden = false;
+            return;
+        }
+
+        if (file.size > maxBytes) {
+            input.value = "";
+            error.textContent = "The photo must be 2MB or smaller.";
+            error.hidden = false;
+            return;
+        }
+
+        if (principalImagePreviewUrl) {
+            URL.revokeObjectURL(principalImagePreviewUrl);
+        }
+
+        principalImagePreviewUrl = URL.createObjectURL(file);
+        error.textContent = "";
+        error.hidden = true;
+        setImage("principalHeaderImage", principalImagePreviewUrl);
+        setImage("principalProfileImage", principalImagePreviewUrl);
+    });
 }
 
 function renderTotals(totals) {
@@ -271,4 +313,7 @@ async function loadPrincipalProfile() {
     }
 }
 
-document.addEventListener("DOMContentLoaded", loadPrincipalProfile);
+document.addEventListener("DOMContentLoaded", () => {
+    initializePrincipalImagePreview();
+    loadPrincipalProfile();
+});

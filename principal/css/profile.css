@@ -159,6 +159,57 @@
   object-fit: cover;
 }
 
+.profile-image-upload {
+  margin-top: 12px;
+}
+
+.profile-image-upload input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.profile-image-upload label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid #2e7d32;
+  border-radius: 10px;
+  background: #fff;
+  color: #2e7d32;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.profile-image-upload label:hover {
+  background: #eff8ef;
+}
+
+.profile-image-upload input:focus-visible + label {
+  outline: 3px solid rgba(46, 125, 50, 0.25);
+  outline-offset: 3px;
+}
+
+.profile-image-upload p {
+  margin: 8px 0 0;
+  color: #666;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.profile-image-upload .profile-image-upload__error {
+  color: #b42318;
+}
+
 .profile-details-grid {
   display: grid;
 

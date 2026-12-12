@@ -317,7 +317,14 @@ ul {
 =========================== */
 
 .partners {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
   padding: 70px 0 40px;
+}
+
+.partners .container {
+  width: 100%;
+  max-width: none;
 }
 
 .partner-logos {

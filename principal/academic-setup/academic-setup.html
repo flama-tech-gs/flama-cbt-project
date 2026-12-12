@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Academic Setup | Mobayo Academic</title>
+
+    <!-- Shared principal dashboard stylesheet -->
+    <link rel="stylesheet" href="../css/styles.css" />
+
+    <!-- Academic Setup stylesheet -->
+    <link rel="stylesheet" href="css/academic-setup.css" />
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+
+  <body>
+    <div class="academic-layout">
+      <!-- SIDEBAR -->
+      <aside class="principal-sidebar" id="principalSidebar">
+        <div class="sidebar-brand">
+          <img src="../../assets/logo.png" alt="Mobayo Academic Logo" />
+
+          <div class="brand-details">
+            <h3>Mobayo Academic</h3>
+            <span>...Knowledge, Discipline, Excellence...</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-navigation">
+          <a href="../overview.html" class="nav-link">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="../data-analysis.html" class="nav-link">
+            <i data-lucide="chart-no-axes-column"></i>
+            <span>Data Analysis</span>
+          </a>
+
+          <a href="../exam-control/exam-control.html" class="nav-link">
+            <i data-lucide="clipboard-check"></i>
+            <span>Exam Control</span>
+          </a>
+
+          <a href="../student-scores.html" class="nav-link">
+            <i data-lucide="network"></i>
+            <span>Student Scores</span>
+          </a>
+
+          <a href="../student-reports/student-reports.html" class="nav-link">
+            <i data-lucide="clipboard-list"></i>
+            <span>Student Reports</span>
+          </a>
+
+          <a href="../theory.html" class="nav-link">
+            <i data-lucide="list-checks"></i>
+            <span>Theory</span>
+          </a>
+
+          <a href="../broadcasts/broadcasts.html" class="nav-link">
+            <i data-lucide="megaphone"></i>
+            <span>Broadcasts</span>
+          </a>
+
+          <a href="../students/students.html" class="nav-link">
+            <i data-lucide="users"></i>
+            <span>Students</span>
+          </a>
+
+          <a href="../teachers/teachers.html" class="nav-link">
+            <i data-lucide="graduation-cap"></i>
+            <span>Teachers</span>
+          </a>
+
+          <a href="../departments/departments.html" class="nav-link">
+            <i data-lucide="building-2"></i>
+            <span>Departments</span>
+          </a>
+
+          <a href="academic-setup.html" class="nav-link active">
+            <i data-lucide="calendar-days"></i>
+            <span>Academic Setup</span>
+          </a>
+
+          <a
+            href="../submitted-questions/submitted-questions.html"
+            class="nav-link"
+          >
+            <i data-lucide="file-text"></i>
+            <span>Submitted Questions</span>
+          </a>
+
+          <a href="../profile.html" class="nav-link">
+            <i data-lucide="circle-user-round"></i>
+            <span>Profile</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-logout">
+          <a href="../../index.html">
+            <i data-lucide="log-out"></i>
+            <span>Logout</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="academic-main">
+        <!-- PAGE HEADER -->
+        <header class="academic-header">
+          <button
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-label="Toggle navigation"
+          >
+            <i data-lucide="menu"></i>
+          </button>
+
+          <div class="academic-heading">
+            <h1>Academic Setup</h1>
+            <p>Manage sessions, terms, classes and subjects for the school.</p>
+          </div>
+
+          <div class="header-actions">
+            <button class="create-session-btn" id="createSessionBtn">
+              <i data-lucide="plus"></i>
+              Create Session
+            </button>
+
+            <div class="principal-profile">
+              <div class="principal-avatar">
+                <img src="../../assets/image.png" alt="Dr. Bankole Okonjo" />
+                <span class="online-indicator"></span>
+              </div>
+
+              <div class="principal-details">
+                <h3>Dr. Bankole Okonjo</h3>
+                <span>School Principal</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- PAGE BODY -->
+        <section class="academic-content">
+          <!-- TABS -->
+          <div class="academic-tabs">
+            <a href="academic-setup.html" class="academic-tab active">
+              Sessions &amp; Terms
+            </a>
+
+            <a href="classes.html" class="academic-tab"> Classes </a>
+
+            <a href="subjects.html" class="academic-tab"> Subjects </a>
+          </div>
+
+          <!-- OVERVIEW -->
+          <div class="academic-overview">
+            <div class="overview-item">
+              <span>Current Session</span>
+              <h2 id="currentSessionText">2026/2027</h2>
+              <small>Active now</small>
+            </div>
+
+            <div class="overview-item">
+              <span>Current Term</span>
+              <h2 id="currentTermText">First Term</h2>
+              <small>Ends 18 Dec 2026</small>
+            </div>
+
+            <div class="overview-item">
+              <span>Classes</span>
+              <h2>18</h2>
+              <small>6 levels, 3 arms each</small>
+            </div>
+
+            <div class="overview-item">
+              <span>Subjects</span>
+              <h2>23</h2>
+              <small>Across 6 departments</small>
+            </div>
+          </div>
+
+          <!-- ACADEMIC SESSIONS -->
+          <div class="sessions-heading">
+            <h2>Academic Sessions</h2>
+            <span id="sessionCount">3 sessions</span>
+          </div>
+
+          <div class="sessions-container" id="sessionsContainer">
+            <!-- CURRENT SESSION -->
+            <article class="session-card current-session">
+              <div class="session-header">
+                <div class="session-title">
+                  <h3>2026/2027 Session</h3>
+                  <span class="session-badge current-badge"> Current </span>
+                </div>
+
+                <button class="edit-session-btn" data-session="2026/2027">
+                  ✏️ Edit
+                </button>
+              </div>
+
+              <div class="session-meta">
+                14 Sep 2026 – 23 Jul 2027
+                <span>•</span>
+                3 terms
+              </div>
+
+              <div class="terms-grid">
+                <div class="term-card active-term">
+                  <div class="term-heading">
+                    <h4>First Term</h4>
+                    <span class="term-badge active-term-badge"> Current </span>
+                  </div>
+
+                  <p>14 Sep 2026 – 18 Dec 2026</p>
+                  <small>Ends in 4 weeks</small>
+                </div>
+
+                <div class="term-card">
+                  <div class="term-heading">
+                    <h4>Second Term</h4>
+                    <span class="term-badge upcoming-badge"> Upcoming </span>
+                  </div>
+
+                  <p>11 Jan 2027 – 02 Apr 2027</p>
+                </div>
+
+                <div class="term-card">
+                  <div class="term-heading">
+                    <h4>Third Term</h4>
+                    <span class="term-badge upcoming-badge"> Upcoming </span>
+                  </div>
+
+                  <p>26 Apr 2027 – 23 Jul 2027</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- PREVIOUS SESSION -->
+            <article class="session-card">
+              <div class="session-header">
+                <div class="session-title">
+                  <h3>2025/2026 Session</h3>
+                  <span class="session-badge completed-badge"> Completed </span>
+                </div>
+
+                <div class="session-actions">
+                  <button class="set-current-btn" data-session="2025/2026">
+                    Set as Current
+                  </button>
+
+                  <button class="edit-session-btn" data-session="2025/2026">
+                    ✏️ Edit
+                  </button>
+                </div>
+              </div>
+
+              <div class="session-meta">
+                15 Sep 2025 – 24 Jul 2026
+                <span>•</span>
+                3 terms
+              </div>
+
+              <div class="terms-grid">
+                <div class="term-card">
+                  <div class="term-heading">
+                    <h4>First Term</h4>
+                    <span class="term-badge completed-term-badge">
+                      Completed
+                    </span>
+                  </div>
+
+                  <p>15 Sep 2025 – 19 Dec 2025</p>
+                </div>
+
+                <div class="term-card">
+                  <div class="term-heading">
+                    <h4>Second Term</h4>
+                    <span class="term-badge completed-term-badge">
+                      Completed
+                    </span>
+                  </div>
+
+                  <p>12 Jan 2026 – 03 Apr 2026</p>
+                </div>
+
+                <div class="term-card">
+                  <div class="term-heading">
+                    <h4>Third Term</h4>
+                    <span class="term-badge completed-term-badge">
+                      Completed
+                    </span>
+                  </div>
+
+                  <p>27 Apr 2026 – 24 Jul 2026</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- OLDER SESSION -->
+            <article class="session-card">
+              <div class="session-header">
+                <div class="session-title">
+                  <h3>2024/2025 Session</h3>
+                  <span class="session-badge completed-badge"> Completed </span>
+                </div>
+
+                <div class="session-actions">
+                  <button class="set-current-btn" data-session="2024/2025">
+                    Set as Current
+                  </button>
+
+                  <button class="edit-session-btn" data-session="2024/2025">
+                    ✏️ Edit
+                  </button>
+                </div>
+              </div>
+
+              <div class="session-meta">
+                16 Sep 2024 – 25 Jul 2025
+                <span>•</span>
+                3 terms
+              </div>
+
+              <div class="terms-grid">
+                <div class="term-card">
+                  <div class="term-heading">
+                    <h4>First Term</h4>
+                    <span class="term-badge completed-term-badge">
+                      Completed
+                    </span>
+                  </div>
+
+                  <p>16 Sep 2024 – 20 Dec 2024</p>
+                </div>
+
+                <div class="term-card">
+                  <div class="term-heading">
+                    <h4>Second Term</h4>
+                    <span class="term-badge completed-term-badge">
+                      Completed
+                    </span>
+                  </div>
+
+                  <p>13 Jan 2025 – 04 Apr 2025</p>
+                </div>
+
+                <div class="term-card">
+                  <div class="term-heading">
+                    <h4>Third Term</h4>
+                    <span class="term-badge completed-term-badge">
+                      Completed
+                    </span>
+                  </div>
+
+                  <p>28 Apr 2025 – 25 Jul 2025</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- CREATE / EDIT SESSION MODAL -->
+    <div class="modal-overlay" id="sessionModal">
+      <div class="session-modal">
+        <div class="modal-header">
+          <div>
+            <h2 id="modalTitle">Create Academic Session</h2>
+            <p>Set up an academic session and its three terms.</p>
+          </div>
+
+          <button class="modal-close" id="closeSessionModal">&times;</button>
+        </div>
+
+        <form id="sessionForm">
+          <input type="hidden" id="originalSession" />
+
+          <div class="form-group">
+            <label for="sessionName">Session Name</label>
+            <input
+              type="text"
+              id="sessionName"
+              placeholder="e.g. 2027/2028"
+              required
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="sessionStart">Start Date</label>
+              <input type="date" id="sessionStart" required />
+            </div>
+
+            <div class="form-group">
+              <label for="sessionEnd">End Date</label>
+              <input type="date" id="sessionEnd" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>First Term</label>
+            <div class="form-row">
+              <input type="date" id="term1Start" required />
+              <input type="date" id="term1End" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Second Term</label>
+            <div class="form-row">
+              <input type="date" id="term2Start" required />
+              <input type="date" id="term2End" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Third Term</label>
+            <div class="form-row">
+              <input type="date" id="term3Start" required />
+              <input type="date" id="term3End" required />
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="cancel-btn" id="cancelSession">
+              Cancel
+            </button>
+
+            <button type="submit" class="save-session-btn">Save Session</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="js/academic-setup.js"></script>
+  </body>
+</html>

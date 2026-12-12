@@ -1,0 +1,1014 @@
+/* =========================================
+   ACADEMIC SETUP
+========================================= */
+
+:root {
+  --academic-green: #2e7d32;
+  --academic-dark-green: #256b2c;
+  --academic-light-green: #e5f2e6;
+  --academic-pale-green: #f0f7f0;
+  --academic-text: #292929;
+  --academic-muted: #999999;
+  --academic-border: #e8ece8;
+  --academic-background: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--academic-text);
+  background: var(--academic-background);
+}
+
+.academic-layout {
+  min-height: 100vh;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.principal-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 280px;
+  height: 100vh;
+  background: #ffffff;
+  border-right: 1px solid #dddddd;
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+}
+
+.sidebar-brand {
+  height: 95px;
+  padding: 12px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #eeeeee;
+  flex-shrink: 0;
+}
+
+.sidebar-brand img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+}
+
+.brand-details h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--academic-green);
+  margin: 0 0 5px;
+  white-space: nowrap;
+}
+
+.brand-details span {
+  display: block;
+  font-size: 10px;
+  color: #8ca48e;
+  white-space: nowrap;
+}
+
+.sidebar-navigation {
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.nav-link {
+  height: 45px;
+  padding: 0 13px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-decoration: none;
+  color: #444444;
+  font-size: 14px;
+  border-radius: 9px;
+  white-space: nowrap;
+  transition: 0.2s ease;
+}
+
+.nav-link i {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.nav-link:hover {
+  background: #f0f7f0;
+  color: var(--academic-green);
+}
+
+.nav-link.active {
+  background: var(--academic-green);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.sidebar-logout {
+  padding: 18px 15px;
+  border-top: 1px solid #eeeeee;
+  flex-shrink: 0;
+}
+
+.sidebar-logout a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #d93030;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.sidebar-logout i {
+  width: 21px;
+  height: 21px;
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.academic-main {
+  margin-left: 280px;
+  min-height: 100vh;
+  width: calc(100% - 280px);
+  background: #ffffff;
+}
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.academic-header {
+  min-height: 78px;
+  width: 100%;
+  padding: 12px 28px 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  position: relative;
+}
+
+.academic-heading {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.academic-heading h1 {
+  margin: 0 0 5px;
+  color: var(--academic-green);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.academic-heading p {
+  margin: 0;
+  font-size: 15px;
+  color: #85a187;
+}
+
+.header-actions {
+  position: absolute;
+  top: 17px;
+  right: 28px;
+  display: flex;
+  align-items: center;
+  gap: 55px;
+}
+
+.create-session-btn {
+  height: 45px;
+  padding: 0 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--academic-green);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+
+.create-session-btn:hover {
+  background: var(--academic-dark-green);
+}
+
+.create-session-btn i {
+  width: 15px;
+  height: 15px;
+}
+
+/* Principal profile */
+
+.principal-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 190px;
+}
+
+.principal-avatar {
+  width: 48px;
+  height: 48px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.principal-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.online-indicator {
+  width: 10px;
+  height: 10px;
+  background: #20c56b;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  position: absolute;
+  right: 0;
+  bottom: 3px;
+}
+
+.principal-details h3 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #444444;
+  white-space: nowrap;
+}
+
+.principal-details span {
+  font-size: 12px;
+  color: #aaaaaa;
+  white-space: nowrap;
+}
+
+.mobile-menu-btn {
+  display: none;
+}
+
+/* =========================================
+   CONTENT CONTAINER
+========================================= */
+
+.academic-content {
+  width: calc(100% - 56px);
+  max-width: 1080px;
+  margin: 6px auto 50px;
+}
+
+/* =========================================
+   TABS
+========================================= */
+
+.academic-tabs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 35px;
+}
+
+.academic-tab {
+  min-width: 125px;
+  height: 48px;
+  padding: 0 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f1f3f1;
+  color: #555555;
+  border-radius: 11px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.academic-tab:first-child {
+  min-width: 163px;
+}
+
+.academic-tab:hover {
+  background: #e5f1e5;
+}
+
+.academic-tab.active {
+  background: var(--academic-green);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* =========================================
+   OVERVIEW STATISTICS
+========================================= */
+
+.academic-overview {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin: 0 18px 36px;
+}
+
+.overview-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.overview-item > span {
+  color: #a0a0a0;
+  font-size: 12px;
+}
+
+.overview-item h2 {
+  margin: 0;
+  color: var(--academic-green);
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.overview-item small {
+  color: #91a995;
+  font-size: 12px;
+}
+
+/* =========================================
+   SESSION SECTION HEADING
+========================================= */
+
+.sessions-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.sessions-heading h2 {
+  margin: 0;
+  font-size: 17px;
+  color: var(--academic-green);
+  font-weight: 700;
+}
+
+.sessions-heading span {
+  color: #aaaaaa;
+  font-size: 13px;
+}
+
+/* =========================================
+   SESSION CARDS
+========================================= */
+
+.sessions-container {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.session-card {
+  width: 100%;
+  padding: 25px 20px 22px;
+  background: #ffffff;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.035);
+}
+
+.session-card.current-session {
+  border: 1.5px solid var(--academic-green);
+  box-shadow: none;
+}
+
+.session-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 12px;
+}
+
+.session-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.session-title h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #292929;
+}
+
+.session-badge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.current-badge {
+  color: #327b39;
+  background: #e5f3e6;
+}
+
+.completed-badge {
+  color: #999999;
+  background: #f0f2f0;
+}
+
+.edit-session-btn {
+  height: 34px;
+  padding: 0 14px;
+  background: #e4f2e5;
+  color: var(--academic-green);
+  border: none;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.edit-session-btn:hover {
+  background: #d3ead5;
+}
+
+.session-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.set-current-btn {
+  height: 34px;
+  padding: 0 14px;
+  background: #ffffff;
+  border: 1px solid #dddddd;
+  color: #555555;
+  border-radius: 9px;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.set-current-btn:hover {
+  border-color: var(--academic-green);
+  color: var(--academic-green);
+}
+
+.session-meta {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: #a0a0a0;
+}
+
+/* =========================================
+   TERM CARDS
+========================================= */
+
+.terms-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.term-card {
+  min-height: 92px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #f0f3f0;
+}
+
+.term-card.active-term {
+  border: 1px solid var(--academic-green);
+  background: #fbfefb;
+}
+
+.term-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.term-heading h4 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #292929;
+}
+
+.term-badge {
+  padding: 4px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.active-term-badge {
+  background: var(--academic-green);
+  color: #ffffff;
+}
+
+.upcoming-badge {
+  background: #fff8df;
+  color: #ad7900;
+}
+
+.completed-term-badge {
+  background: #ffffff;
+  color: #999999;
+}
+
+.term-card p {
+  margin: 0;
+  font-size: 12px;
+  color: #666666;
+  white-space: nowrap;
+}
+
+.term-card small {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--academic-green);
+}
+
+/* =========================================
+   MODAL
+========================================= */
+
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-overlay.show {
+  display: flex;
+}
+
+.session-modal {
+  width: 100%;
+  max-width: 570px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 25px;
+  background: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 25px;
+}
+
+.modal-header h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.modal-header p {
+  margin: 0;
+  font-size: 13px;
+  color: #888888;
+}
+
+.modal-close {
+  border: none;
+  background: transparent;
+  font-size: 27px;
+  cursor: pointer;
+  color: #777777;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.form-group input {
+  width: 100%;
+  height: 43px;
+  padding: 0 12px;
+  border: 1px solid #dfe5df;
+  border-radius: 8px;
+  outline: none;
+  font-size: 13px;
+  min-width: 0;
+}
+
+.form-group input:focus {
+  border-color: var(--academic-green);
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+}
+
+.form-row input {
+  flex: 1;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.cancel-btn,
+.save-session-btn {
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.cancel-btn {
+  border: 1px solid #dddddd;
+  background: #ffffff;
+  color: #555555;
+}
+
+.save-session-btn {
+  border: none;
+  background: var(--academic-green);
+  color: #ffffff;
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 1100px) {
+  .principal-sidebar {
+    width: 235px;
+  }
+
+  .academic-main {
+    margin-left: 235px;
+    width: calc(100% - 235px);
+  }
+
+  .academic-content {
+    width: calc(100% - 40px);
+  }
+
+  .academic-heading {
+    margin-left: 0;
+  }
+
+  .header-actions {
+    gap: 18px;
+  }
+
+  .principal-profile {
+    min-width: auto;
+  }
+
+  .academic-overview {
+    gap: 12px;
+    margin-left: 5px;
+    margin-right: 5px;
+  }
+
+  .term-card {
+    padding: 12px;
+  }
+
+  .term-card p {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 800px) {
+  .principal-sidebar {
+    width: 235px;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    box-shadow: 5px 0 20px rgba(0, 0, 0, 0.08);
+  }
+
+  .principal-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .academic-main {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .academic-header {
+    min-height: 100px;
+    padding: 18px 20px;
+    align-items: flex-start;
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    background: #f0f7f0;
+    color: var(--academic-green);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-right: 12px;
+  }
+
+  .academic-heading {
+    margin: 0;
+  }
+
+  .academic-heading h1 {
+    font-size: 19px;
+  }
+
+  .academic-heading p {
+    font-size: 12px;
+  }
+
+  .header-actions {
+    position: static;
+    gap: 12px;
+    margin-left: auto;
+  }
+
+  .principal-details {
+    display: none;
+  }
+
+  .principal-profile {
+    min-width: auto;
+  }
+
+  .academic-content {
+    margin-top: 10px;
+  }
+
+  .academic-overview {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 22px;
+  }
+
+  .terms-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 550px) {
+  .academic-header {
+    min-height: auto;
+    padding: 15px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .mobile-menu-btn {
+    width: 36px;
+    height: 36px;
+    margin: 0;
+  }
+
+  .academic-heading {
+    flex: 1;
+    min-width: 180px;
+  }
+
+  .academic-heading h1 {
+    font-size: 18px;
+  }
+
+  .academic-heading p {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: space-between;
+    margin: 5px 0 0 48px;
+  }
+
+  .create-session-btn {
+    height: 40px;
+    font-size: 12px;
+    padding: 0 13px;
+  }
+
+  .principal-profile {
+    gap: 8px;
+  }
+
+  .principal-avatar {
+    width: 39px;
+    height: 39px;
+  }
+
+  .principal-details {
+    display: block;
+  }
+
+  .principal-details h3 {
+    font-size: 11px;
+  }
+
+  .principal-details span {
+    font-size: 10px;
+  }
+
+  .academic-content {
+    width: calc(100% - 30px);
+    margin: 15px auto 35px;
+  }
+
+  .academic-tabs {
+    gap: 7px;
+    margin-bottom: 28px;
+  }
+
+  .academic-tab {
+    min-width: 0;
+    flex: 1;
+    height: 42px;
+    padding: 0 8px;
+    font-size: 11px;
+  }
+
+  .academic-tab:first-child {
+    min-width: 0;
+  }
+
+  .academic-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0 5px 30px;
+    gap: 22px 10px;
+  }
+
+  .overview-item h2 {
+    font-size: 20px;
+  }
+
+  .overview-item > span,
+  .overview-item small {
+    font-size: 10px;
+  }
+
+  .sessions-heading h2 {
+    font-size: 15px;
+  }
+
+  .sessions-heading span {
+    font-size: 11px;
+  }
+
+  .session-card {
+    padding: 17px 13px;
+  }
+
+  .session-header {
+    align-items: flex-start;
+  }
+
+  .session-title {
+    gap: 7px;
+  }
+
+  .session-title h3 {
+    font-size: 13px;
+  }
+
+  .session-badge {
+    font-size: 9px;
+    padding: 4px 8px;
+  }
+
+  .edit-session-btn,
+  .set-current-btn {
+    height: 30px;
+    padding: 0 9px;
+    font-size: 10px;
+  }
+
+  .session-actions {
+    gap: 5px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .session-meta {
+    font-size: 10px;
+    flex-wrap: wrap;
+  }
+
+  .terms-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .term-card {
+    min-height: 85px;
+    padding: 13px;
+  }
+
+  .term-heading h4 {
+    font-size: 12px;
+  }
+
+  .term-card p {
+    font-size: 11px;
+  }
+
+  .term-badge {
+    font-size: 10px;
+  }
+
+  .session-modal {
+    padding: 18px;
+  }
+
+  .form-row {
+    gap: 8px;
+  }
+
+  .form-group input {
+    font-size: 11px;
+    padding: 0 7px;
+  }
+}
+
+/* Small mobile devices */
+
+@media (max-width: 360px) {
+  .principal-details h3 {
+    font-size: 10px;
+  }
+
+  .principal-details span {
+    font-size: 9px;
+  }
+
+  .create-session-btn {
+    font-size: 11px;
+  }
+
+  .academic-tab {
+    font-size: 10px;
+    padding: 0 5px;
+  }
+
+  .session-title h3 {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add Subject | Principal Dashboard</title>
+
+    <link rel="stylesheet" href="../css/styles.css" />
+    <link rel="stylesheet" href="./css/add-subject.css" />
+    <link rel="stylesheet" href="../css/sidebar-nav.css" />
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+
+  <body>
+    <div class="dashboard-layout">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <img src="../../assets/logo.png" alt="School Logo" />
+          <div>
+            <h3>Mobayo Academic</h3>
+            <p>...Knowledge, Discipline, Excellence...</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-menu">
+          <a href="../dashboard.html">
+            <i data-lucide="layout-dashboard"></i>
+            Dashboard
+          </a>
+
+          <a href="../data-analysis.html">
+            <i data-lucide="chart-no-axes-column"></i>
+            Data Analysis
+          </a>
+
+          <a href="../exam-control.html">
+            <i data-lucide="clipboard-check"></i>
+            Exam Control
+          </a>
+
+          <a href="../student-scores.html">
+            <i data-lucide="network"></i>
+            Student Scores
+          </a>
+
+          <a href="../student-reports.html">
+            <i data-lucide="clipboard-list"></i>
+            Student Reports
+          </a>
+
+          <a href="../theory.html">
+            <i data-lucide="book-open-check"></i>
+            Theory
+          </a>
+
+          <a href="../broadcasts.html">
+            <i data-lucide="megaphone"></i>
+            Broadcasts
+          </a>
+
+          <a href="../students.html">
+            <i data-lucide="users"></i>
+            Students
+          </a>
+
+          <a href="../teachers.html">
+            <i data-lucide="graduation-cap"></i>
+            Teachers
+          </a>
+
+          <a href="../departments.html">
+            <i data-lucide="building-2"></i>
+            Departments
+          </a>
+
+          <a href="academic-setup.html" class="active">
+            <i data-lucide="calendar-days"></i>
+            Academic Setup
+          </a>
+
+          <a href="../submitted-questions.html">
+            <i data-lucide="file-text"></i>
+            Submitted Questions
+          </a>
+
+          <a href="../profile.html">
+            <i data-lucide="user-circle"></i>
+            Profile
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <a href="../login.html">
+            <i data-lucide="log-out"></i>
+            Logout
+          </a>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="main-content">
+        <!-- MOBILE HEADER -->
+        <div class="mobile-header">
+          <button class="menu-toggle" id="menuToggle">
+            <i data-lucide="menu"></i>
+          </button>
+          <span>Mobayo Academic</span>
+        </div>
+
+        <!-- PAGE HEADER -->
+        <header class="page-header">
+          <div class="page-title">
+            <h1>Add Subject</h1>
+            <p>
+              Add a subject to the school, choose its classes and assign
+              teachers.
+            </p>
+          </div>
+
+          <div class="principal-profile">
+            <div class="profile-image">
+              <img src="../../assets/image.png" alt="Principal" />
+              <span class="online-indicator"></span>
+            </div>
+
+            <div class="profile-details">
+              <h4>Dr. Bankole Okonjo</h4>
+              <p>School Principal</p>
+            </div>
+          </div>
+        </header>
+
+        <!-- SUBJECT FORM -->
+        <section class="subject-container">
+          <!-- BACK NAVIGATION -->
+          <div class="back-navigation">
+            <a href="academic-setup.html" class="back-button">
+              <i data-lucide="arrow-left"></i>
+            </a>
+
+            <span>Back to Subjects</span>
+          </div>
+
+          <form id="addSubjectForm">
+            <!-- SUBJECT DETAILS -->
+            <section class="form-section">
+              <h2>Subject Details</h2>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="subjectName">Subject Name</label>
+
+                  <input
+                    type="text"
+                    id="subjectName"
+                    placeholder="e.g Further Mathematics"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="subjectCode">Subject Code</label>
+
+                  <input
+                    type="text"
+                    id="subjectCode"
+                    placeholder="e.g FMT"
+                    required
+                  />
+                </div>
+
+                <div class="form-group full-width">
+                  <label for="department">Department</label>
+
+                  <select id="department" required>
+                    <option value="">Select department</option>
+                    <option value="Sciences">Sciences</option>
+                    <option value="Languages">Languages</option>
+                    <option value="Commercial">Commercial</option>
+                    <option value="Arts & Social Sciences">
+                      Arts & Social Sciences
+                    </option>
+                    <option value="Vocational & Technical">
+                      Vocational & Technical
+                    </option>
+                  </select>
+                </div>
+              </div>
+            </section>
+
+            <!-- SUBJECT TYPE -->
+            <section class="form-section">
+              <h2>Subject Type</h2>
+
+              <p class="section-description">
+                Core subjects are taken by every student in the class. Electives
+                are chosen by students.
+              </p>
+
+              <div class="subject-type-options">
+                <label class="type-card selected">
+                  <input type="radio" name="subjectType" value="Core" checked />
+
+                  <span class="custom-radio"></span>
+
+                  <div>
+                    <h3>Core</h3>
+                    <p>Taken by every student in the selected classes.</p>
+                  </div>
+                </label>
+
+                <label class="type-card">
+                  <input type="radio" name="subjectType" value="Elective" />
+
+                  <span class="custom-radio"></span>
+
+                  <div>
+                    <h3>Elective</h3>
+                    <p>Students choose this subject during registration.</p>
+                  </div>
+                </label>
+              </div>
+            </section>
+
+            <!-- CLASSES -->
+            <section class="form-section">
+              <div class="section-heading">
+                <div>
+                  <h2>Classes Offering This Subject</h2>
+
+                  <p class="section-description">
+                    Select every class that takes this subject.
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  class="select-all-btn"
+                  id="selectAllClasses"
+                >
+                  Select all
+                </button>
+              </div>
+
+              <div class="class-options" id="classOptions">
+                <label class="class-chip selected">
+                  <input type="checkbox" value="JSS 1" checked />
+                  <i data-lucide="check"></i>
+                  JSS 1
+                </label>
+
+                <label class="class-chip selected">
+                  <input type="checkbox" value="JSS 2" checked />
+                  <i data-lucide="check"></i>
+                  JSS 2
+                </label>
+
+                <label class="class-chip selected">
+                  <input type="checkbox" value="JSS 3" checked />
+                  <i data-lucide="check"></i>
+                  JSS 3
+                </label>
+
+                <label class="class-chip">
+                  <input type="checkbox" value="SS 1" />
+                  <i data-lucide="check"></i>
+                  SS 1
+                </label>
+
+                <label class="class-chip">
+                  <input type="checkbox" value="SS 2" />
+                  <i data-lucide="check"></i>
+                  SS 2
+                </label>
+
+                <label class="class-chip">
+                  <input type="checkbox" value="SS 3" />
+                  <i data-lucide="check"></i>
+                  SS 3
+                </label>
+              </div>
+            </section>
+
+            <!-- ASSIGN TEACHERS -->
+            <section class="form-section">
+              <div class="section-heading">
+                <div>
+                  <h2>Assign Teachers</h2>
+
+                  <p class="section-description">
+                    Choose the teachers who will teach this subject.
+                  </p>
+                </div>
+
+                <span class="selected-count" id="selectedCount">
+                  Selected (2)
+                </span>
+              </div>
+
+              <!-- TEACHER SEARCH -->
+              <div class="teacher-search">
+                <i data-lucide="search"></i>
+
+                <input
+                  type="search"
+                  id="teacherSearch"
+                  placeholder="Search teachers by name or department..."
+                />
+              </div>
+
+              <!-- TEACHER TABLE -->
+              <div class="table-wrapper">
+                <table class="teacher-table">
+                  <thead>
+                    <tr>
+                      <th></th>
+                      <th>Teacher Name</th>
+                      <th>Department</th>
+                      <th>Current Subjects</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+
+                  <tbody id="teacherTableBody">
+                    <tr class="selected-row">
+                      <td>
+                        <input
+                          type="checkbox"
+                          class="teacher-checkbox"
+                          checked
+                        />
+                      </td>
+
+                      <td>Mr. Bamidele Ayo</td>
+                      <td>Vocational & Technical</td>
+                      <td>Computer Studies</td>
+                      <td class="teacher-status">Will be added</td>
+                    </tr>
+
+                    <tr class="selected-row">
+                      <td>
+                        <input
+                          type="checkbox"
+                          class="teacher-checkbox"
+                          checked
+                        />
+                      </td>
+
+                      <td>Mrs. Nwankwo Chika</td>
+                      <td>Unassigned</td>
+                      <td>Civic Education</td>
+                      <td class="teacher-status">Will be added</td>
+                    </tr>
+
+                    <tr>
+                      <td>
+                        <input type="checkbox" class="teacher-checkbox" />
+                      </td>
+
+                      <td>Mr. Okoro Victor</td>
+                      <td>Physical Education Dept.</td>
+                      <td>Physical Education</td>
+                      <td class="teacher-status"></td>
+                    </tr>
+
+                    <tr>
+                      <td>
+                        <input type="checkbox" class="teacher-checkbox" />
+                      </td>
+
+                      <td>Mrs. Eze Chinyere</td>
+                      <td>Unassigned</td>
+                      <td>Home Economics</td>
+                      <td class="teacher-status"></td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="no-teachers" id="noTeachers">
+                  No teachers found.
+                </div>
+              </div>
+            </section>
+
+            <!-- FORM ACTIONS -->
+            <div class="form-actions">
+              <button type="submit" class="save-button">
+                <i data-lucide="check"></i>
+                Save Subject
+              </button>
+
+              <button type="button" class="cancel-button" id="cancelButton">
+                Cancel
+              </button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="../js/sidebar-nav.js"></script>
+    <script src="./js/add-subject.js"></script>
+  </body>
+</html>

@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Academic Setup - Subjects | Mobayo Academic</title>
+    <link rel="stylesheet" href="./css/subjects.css" />
+  </head>
+  <body>
+    <!-- Mobile Menu Button -->
+    <button
+      class="mobile-menu-btn"
+      id="mobileMenuBtn"
+      aria-label="Toggle navigation"
+    >
+      ☰
+    </button>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="school-brand">
+        <img
+          src="../../assets/images/mobayo-logo.png"
+          alt="Mobayo Academic Logo"
+          onerror="this.style.display = 'none'"
+        />
+        <div class="brand-text">
+          <h3>Mobayo Academic</h3>
+          <p>...Knowledge, Discipline, Excellence...</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="../dashboard.html" class="nav-link">
+          <span class="nav-icon">▦</span>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="../data-analysis/data-analysis.html" class="nav-link">
+          <span class="nav-icon">▤</span>
+          <span>Data Analysis</span>
+        </a>
+
+        <a href="../exam-control/exam-control.html" class="nav-link">
+          <span class="nav-icon">▣</span>
+          <span>Exam Control</span>
+        </a>
+
+        <a href="../student-scores/student-scores.html" class="nav-link">
+          <span class="nav-icon">♙</span>
+          <span>Student Scores</span>
+        </a>
+
+        <a href="../student-reports/student-reports.html" class="nav-link">
+          <span class="nav-icon">▧</span>
+          <span>Student Reports</span>
+        </a>
+
+        <a href="../theory/theory.html" class="nav-link">
+          <span class="nav-icon">☷</span>
+          <span>Theory</span>
+        </a>
+
+        <a href="../broadcasts/broadcasts.html" class="nav-link">
+          <span class="nav-icon">♧</span>
+          <span>Broadcasts</span>
+        </a>
+
+        <a href="../students/students.html" class="nav-link">
+          <span class="nav-icon">♧</span>
+          <span>Students</span>
+        </a>
+
+        <a href="../teachers/teachers.html" class="nav-link">
+          <span class="nav-icon">♢</span>
+          <span>Teachers</span>
+        </a>
+
+        <a href="../departments/departments.html" class="nav-link">
+          <span class="nav-icon">▤</span>
+          <span>Departments</span>
+        </a>
+
+        <a href="academic-setup.html" class="nav-link active">
+          <span class="nav-icon">▦</span>
+          <span>Academic Setup</span>
+        </a>
+
+        <a
+          href="../submitted-questions/submitted-questions.html"
+          class="nav-link"
+        >
+          <span class="nav-icon">▤</span>
+          <span>Submitted Questions</span>
+        </a>
+
+        <a href="../profile/profile.html" class="nav-link">
+          <span class="nav-icon">◎</span>
+          <span>Profile</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a href="../../login.html" class="logout-link">
+          <span>⇦</span> Logout
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="content-wrapper">
+        <!-- Page Header -->
+        <header class="page-header">
+          <div class="page-heading">
+            <h1>Academic Setup</h1>
+            <p>Manage sessions, terms, classes and subjects for the school.</p>
+          </div>
+
+          <div class="header-right">
+            <button class="primary-btn add-subject-btn" id="openAddModal">
+              + Add Subject
+            </button>
+
+            <div class="principal-profile">
+              <div class="profile-image">
+                <img
+                  src="../../assets/images/principal.jpg"
+                  alt="Principal"
+                  onerror="this.style.display = 'none'"
+                />
+                <span class="online-indicator"></span>
+              </div>
+
+              <div class="profile-details">
+                <h3>Dr. Bankole Okonjo</h3>
+                <p>School Principal</p>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Academic Setup Tabs -->
+        <div class="setup-tabs">
+          <a href="academic-setup.html" class="setup-tab">
+            Sessions &amp; Terms
+          </a>
+
+          <a href="classes.html" class="setup-tab"> Classes </a>
+
+          <a href="subjects.html" class="setup-tab active"> Subjects </a>
+        </div>
+
+        <!-- Search and Filters -->
+        <section class="filter-section">
+          <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input
+              type="text"
+              id="subjectSearch"
+              placeholder="Search subjects by name or code..."
+            />
+          </div>
+
+          <div class="department-filter">
+            <select id="departmentFilter">
+              <option value="all">All Departments</option>
+              <option value="Sciences">Sciences</option>
+              <option value="Languages">Languages</option>
+              <option value="Commercial">Commercial</option>
+              <option value="Arts & Social Sciences">
+                Arts &amp; Social Sciences
+              </option>
+              <option value="Vocational & Technical">
+                Vocational &amp; Technical
+              </option>
+            </select>
+          </div>
+
+          <div class="type-filters">
+            <button class="filter-btn active" data-type="all">All</button>
+
+            <button class="filter-btn" data-type="Core">Core</button>
+
+            <button class="filter-btn" data-type="Elective">Elective</button>
+          </div>
+        </section>
+
+        <!-- Subjects Table -->
+        <section class="subjects-section">
+          <div class="table-container">
+            <table class="subjects-table">
+              <thead>
+                <tr>
+                  <th>Subject</th>
+                  <th>Code</th>
+                  <th>Department</th>
+                  <th>Type</th>
+                  <th>Classes</th>
+                  <th>Teachers</th>
+                  <th></th>
+                </tr>
+              </thead>
+
+              <tbody id="subjectsTableBody">
+                <!-- Populated by JavaScript -->
+              </tbody>
+            </table>
+
+            <div class="empty-state" id="emptyState">
+              <div class="empty-icon">⌕</div>
+              <h3>No subjects found</h3>
+              <p>Try changing your search or filter.</p>
+            </div>
+          </div>
+
+          <!-- Table Footer -->
+          <div class="table-footer">
+            <p id="showingText">Showing 10 of 23 subjects</p>
+
+            <div class="pagination" id="pagination">
+              <button class="page-btn" id="prevPage">‹</button>
+
+              <div id="pageNumbers"></div>
+
+              <button class="page-btn" id="nextPage">›</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Add / Edit Subject Modal -->
+    <div class="modal-overlay" id="subjectModal">
+      <div class="modal">
+        <div class="modal-header">
+          <div>
+            <h2 id="modalTitle">Add Subject</h2>
+            <p id="modalDescription">
+              Add a new subject to the school's academic structure.
+            </p>
+          </div>
+
+          <button class="close-modal" id="closeModal">&times;</button>
+        </div>
+
+        <form id="subjectForm">
+          <div class="form-group">
+            <label for="subjectName">Subject Name</label>
+            <input
+              type="text"
+              id="subjectName"
+              placeholder="e.g. Mathematics"
+              required
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="subjectCode">Subject Code</label>
+              <input
+                type="text"
+                id="subjectCode"
+                placeholder="e.g. MTH"
+                maxlength="10"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="subjectDepartment">Department</label>
+              <select id="subjectDepartment" required>
+                <option value="">Select department</option>
+                <option value="Sciences">Sciences</option>
+                <option value="Languages">Languages</option>
+                <option value="Commercial">Commercial</option>
+                <option value="Arts & Social Sciences">
+                  Arts &amp; Social Sciences
+                </option>
+                <option value="Vocational & Technical">
+                  Vocational &amp; Technical
+                </option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="subjectType">Subject Type</label>
+              <select id="subjectType" required>
+                <option value="">Select type</option>
+                <option value="Core">Core</option>
+                <option value="Elective">Elective</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="subjectClasses">Classes</label>
+              <input
+                type="text"
+                id="subjectClasses"
+                placeholder="e.g. JSS 1 – SS 3"
+              />
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="secondary-btn" id="cancelModal">
+              Cancel
+            </button>
+
+            <button type="submit" class="primary-btn" id="saveSubjectBtn">
+              Save Subject
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="./js/subjects.js"></script>
+  </body>
+</html>

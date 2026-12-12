@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Session | Principal Dashboard</title>
+
+    <link rel="stylesheet" href="./css/create-session.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+
+  <body>
+    <div class="dashboard">
+      <!-- SIDEBAR -->
+      <aside class="sidebar" id="sidebar">
+        <div class="school-brand">
+          <img
+            src="../../assets/images/school-logo.png"
+            alt="Mobayo Academic Logo"
+          />
+          <div class="brand-text">
+            <h3>Mobayo Academic</h3>
+            <p>...Knowledge, Discipline, Excellence...</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="../dashboard.html" class="nav-link">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="../data-analysis/data-analysis.html" class="nav-link">
+            <i data-lucide="chart-no-axes-column"></i>
+            <span>Data Analysis</span>
+          </a>
+
+          <a href="../exam-control/exam-control.html" class="nav-link">
+            <i data-lucide="clipboard-check"></i>
+            <span>Exam Control</span>
+          </a>
+
+          <a href="../student-scores/student-scores.html" class="nav-link">
+            <i data-lucide="network"></i>
+            <span>Student Scores</span>
+          </a>
+
+          <a href="../student-reports/student-reports.html" class="nav-link">
+            <i data-lucide="clipboard-list"></i>
+            <span>Student Reports</span>
+          </a>
+
+          <a href="../theory/theory.html" class="nav-link">
+            <i data-lucide="book-open-check"></i>
+            <span>Theory</span>
+          </a>
+
+          <a href="../broadcasts/broadcasts.html" class="nav-link">
+            <i data-lucide="megaphone"></i>
+            <span>Broadcasts</span>
+          </a>
+
+          <a href="../students/students.html" class="nav-link">
+            <i data-lucide="users"></i>
+            <span>Students</span>
+          </a>
+
+          <a href="../teachers/teachers.html" class="nav-link">
+            <i data-lucide="graduation-cap"></i>
+            <span>Teachers</span>
+          </a>
+
+          <a href="../departments/departments.html" class="nav-link">
+            <i data-lucide="building-2"></i>
+            <span>Departments</span>
+          </a>
+
+          <a
+            href="../academic-setup/academic-setup.html"
+            class="nav-link active"
+          >
+            <i data-lucide="calendar-days"></i>
+            <span>Academic Setup</span>
+          </a>
+
+          <a
+            href="../submitted-questions/submitted-questions.html"
+            class="nav-link"
+          >
+            <i data-lucide="file-text"></i>
+            <span>Submitted Questions</span>
+          </a>
+
+          <a href="../profile/profile.html" class="nav-link">
+            <i data-lucide="circle-user-round"></i>
+            <span>Profile</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <a href="../../login.html" class="logout-link">
+            <i data-lucide="log-out"></i>
+            <span>Logout</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="main-content">
+        <!-- MOBILE HEADER -->
+        <div class="mobile-header">
+          <button class="menu-toggle" id="menuToggle">
+            <i data-lucide="menu"></i>
+          </button>
+          <span>Mobayo Academic</span>
+        </div>
+
+        <!-- PRINCIPAL PROFILE -->
+        <div class="principal-profile">
+          <div class="profile-avatar">
+            <img src="../../assets/images/principal.jpg" alt="Principal" />
+            <span class="online-indicator"></span>
+          </div>
+
+          <div class="profile-info">
+            <h4>Dr. Bankole Okonjo</h4>
+            <p>School Principal</p>
+          </div>
+        </div>
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+          <!-- PAGE HEADING -->
+          <div class="page-heading">
+            <h1>Create Session</h1>
+            <p>Set up a new academic session and define its three terms.</p>
+          </div>
+
+          <!-- BACK BUTTON -->
+          <a href="./academic-setup.html" class="back-link">
+            <button type="button" class="back-button">
+              <i data-lucide="arrow-left"></i>
+            </button>
+            <span>Back to Academic Setup</span>
+          </a>
+
+          <!-- SESSION FORM -->
+          <form id="sessionForm" novalidate>
+            <!-- SESSION DETAILS -->
+            <div class="form-section">
+              <h2>Session Details</h2>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="sessionName">Session Name</label>
+                  <input
+                    type="text"
+                    id="sessionName"
+                    placeholder="e.g 2027/2028"
+                    required
+                  />
+                </div>
+
+                <!-- <div class="form-group">
+                  <label for="numberOfTerms">Number of Terms</label>
+
+                  <div class="select-wrapper">
+                    <select id="numberOfTerms">
+                      <option value="3" selected>3 Terms</option>
+                      <option value="2">2 Terms</option>
+                      <option value="1">1 Term</option>
+                    </select>
+
+                    <i data-lucide="chevron-down"></i>
+                  </div>
+                </div> -->
+
+                <div class="form-group">
+                  <label>Number of Terms</label>
+                  <div class="select-wrapper">
+                    <select id="numberOfTerms">
+                      <option value="3">3 Terms</option>
+                      <option value="2">2 Terms</option>
+                      <option value="1">1 Term</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="sessionStart">Start Date</label>
+
+                  <div class="date-wrapper">
+                    <input type="date" id="sessionStart" required />
+                    <!-- <i data-lucide="calendar-days"></i> -->
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="sessionEnd">End Date</label>
+
+                  <div class="date-wrapper">
+                    <input type="date" id="sessionEnd" required />
+                    <!-- <i data-lucide="calendar-days"></i> -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- SET CURRENT SESSION -->
+              <div class="current-session-toggle">
+                <label class="switch">
+                  <input type="checkbox" id="setCurrent" />
+                  <span class="slider"></span>
+                </label>
+
+                <div>
+                  <h3>Set as current session</h3>
+                  <p>
+                    Makes this the active session for all classes, exams and
+                    student reports.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- TERMS SECTION -->
+            <div class="terms-section">
+              <h2>Terms</h2>
+
+              <p class="section-description">
+                Every session has three terms. Set the start and end date for
+                each.
+              </p>
+
+              <!-- TERMS TABLE -->
+              <div class="terms-table-wrapper">
+                <table class="terms-table">
+                  <thead>
+                    <tr>
+                      <th>Term</th>
+                      <th>Start Date</th>
+                      <th>End Date</th>
+                      <th>Duration</th>
+                    </tr>
+                  </thead>
+
+                  <tbody id="termsBody">
+                    <!-- Generated with JavaScript -->
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- VALIDATION MESSAGE -->
+              <div class="validation-message" id="validationMessage">
+                <i data-lucide="info"></i>
+                <span>
+                  Terms cannot overlap, and all term dates must fall inside the
+                  session start and end dates.
+                </span>
+              </div>
+
+              <div class="error-message" id="errorMessage"></div>
+            </div>
+
+            <!-- FORM ACTIONS -->
+            <div class="form-actions">
+              <button type="submit" class="save-button">
+                <i data-lucide="check"></i>
+                Save Session
+              </button>
+
+              <a
+                href="../academic-setup/academic-setup.html"
+                class="cancel-button"
+              >
+                Cancel
+              </a>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script src="./js/create-session.js"></script>
+  </body>
+</html>

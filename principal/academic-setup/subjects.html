@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Academic Setup - Subjects | Mobayo Academic</title>
     <link rel="stylesheet" href="./css/subjects.css" />
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
   </head>
   <body>
     <!-- Mobile Menu Button -->
@@ -17,7 +20,7 @@
     </button>
 
     <!-- Sidebar -->
-    <aside class="sidebar" id="sidebar">
+    <!-- <aside class="sidebar" id="sidebar">
       <div class="school-brand">
         <img
           src="../../assets/images/mobayo-logo.png"
@@ -103,6 +106,94 @@
       <div class="sidebar-bottom">
         <a href="../../login.html" class="logout-link">
           <span>⇦</span> Logout
+        </a>
+      </div>
+    </aside> -->
+
+    <aside class="principal-sidebar" id="principalSidebar">
+      <div class="sidebar-brand">
+        <img src="../../assets/logo.png" alt="Mobayo Academic Logo" />
+
+        <div class="brand-details">
+          <h3>Mobayo Academic</h3>
+          <span>...Knowledge, Discipline, Excellence...</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-navigation">
+        <a href="../overview.html" class="nav-link">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="../data-analysis.html" class="nav-link">
+          <i data-lucide="chart-no-axes-column"></i>
+          <span>Data Analysis</span>
+        </a>
+
+        <a href="../exam-control/exam-control.html" class="nav-link">
+          <i data-lucide="clipboard-check"></i>
+          <span>Exam Control</span>
+        </a>
+
+        <a href="../student-scores.html" class="nav-link">
+          <i data-lucide="network"></i>
+          <span>Student Scores</span>
+        </a>
+
+        <a href="../student-reports/student-reports.html" class="nav-link">
+          <i data-lucide="clipboard-list"></i>
+          <span>Student Reports</span>
+        </a>
+
+        <a href="../theory.html" class="nav-link">
+          <i data-lucide="list-checks"></i>
+          <span>Theory</span>
+        </a>
+
+        <a href="../broadcasts/broadcasts.html" class="nav-link">
+          <i data-lucide="megaphone"></i>
+          <span>Broadcasts</span>
+        </a>
+
+        <a href="../students/students.html" class="nav-link">
+          <i data-lucide="users"></i>
+          <span>Students</span>
+        </a>
+
+        <a href="../teachers/teachers.html" class="nav-link">
+          <i data-lucide="graduation-cap"></i>
+          <span>Teachers</span>
+        </a>
+
+        <a href="../departments/departments.html" class="nav-link">
+          <i data-lucide="building-2"></i>
+          <span>Departments</span>
+        </a>
+
+        <a href="./academic-setup.html" class="nav-link active">
+          <i data-lucide="calendar-days"></i>
+          <span>Academic Setup</span>
+        </a>
+
+        <a
+          href="../submitted-questions/submitted-questions.html"
+          class="nav-link"
+        >
+          <i data-lucide="file-text"></i>
+          <span>Submitted Questions</span>
+        </a>
+
+        <a href="../profile.html" class="nav-link">
+          <i data-lucide="circle-user-round"></i>
+          <span>Profile</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-logout">
+        <a href="../../index.html">
+          <i data-lucide="log-out"></i>
+          <span>Logout</span>
         </a>
       </div>
     </aside>
@@ -318,5 +409,6 @@
     </div>
 
     <script src="./js/subjects.js"></script>
+    <script src="../js/sidebar-nav.js"></script>
   </body>
 </html>

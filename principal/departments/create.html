@@ -22,8 +22,8 @@
     <link rel="stylesheet" href="../css/styles.css" />
 
     <link rel="stylesheet" href="./css/create.css" />
-      <script src="../../backend/portalAccessGuard.js"></script>
-  <script src="../js/notifications.js"></script>
+    <script src="../../backend/portalAccessGuard.js"></script>
+    <script src="../js/notifications.js"></script>
   </head>
 
   <body>
@@ -105,6 +105,11 @@
               <i data-lucide="building-2"></i>
 
               <span>Departments</span>
+            </a>
+
+            <a href="./academic-setup/academic-setup.html" class="nav-link">
+              <i data-lucide="calendar-days"></i>
+              <span>Academic Setup</span>
             </a>
 
             <a
@@ -192,7 +197,12 @@
               <div class="form-group">
                 <label> Department Name </label>
 
-                <input id="departmentName" name="name" type="text" placeholder="e.g Vocational & Technical" />
+                <input
+                  id="departmentName"
+                  name="name"
+                  type="text"
+                  placeholder="e.g Vocational & Technical"
+                />
               </div>
 
               <div class="form-group">
@@ -200,8 +210,9 @@
 
                 <div class="select-wrapper">
                   <select>
-                    <option value="" selected>Select a teacher (optional)</option>
-
+                    <option value="" selected>
+                      Select a teacher (optional)
+                    </option>
                   </select>
 
                   <i data-lucide="chevron-down"></i>
@@ -239,8 +250,7 @@
             <div class="selected-wrapper">
               <p>Selected (0)</p>
 
-              <div class="selected-list">
-              </div>
+              <div class="selected-list"></div>
             </div>
 
             <!-- ==========================================
@@ -304,7 +314,8 @@ DEPARTMENT SUCCESS MODAL
         <h2>Department Created Successfully!</h2>
 
         <p>
-          Your department has been created. You can add teachers or assign a head at any time.
+          Your department has been created. You can add teachers or assign a
+          head at any time.
         </p>
 
         <div class="modal-actions">

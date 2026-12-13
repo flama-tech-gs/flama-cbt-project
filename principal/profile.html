@@ -23,8 +23,8 @@
 
     <link rel="stylesheet" href="./css/profile.css" />
     <link rel="stylesheet" href="../shared/records.css" />
-      <script src="../backend/portalAccessGuard.js"></script>
-  <script src="./js/notifications.js"></script>
+    <script src="../backend/portalAccessGuard.js"></script>
+    <script src="./js/notifications.js"></script>
   </head>
 
   <body>
@@ -108,6 +108,11 @@
               <span>Departments</span>
             </a>
 
+            <a href="./academic-setup/academic-setup.html" class="nav-link">
+              <i data-lucide="calendar-days"></i>
+              <span>Academic Setup</span>
+            </a>
+
             <a
               href="./submitted-questions/submitted-questions"
               class="nav-link"
@@ -172,13 +177,13 @@
 
           <div class="principal-profile">
             <div class="principal-avatar">
-              <img alt="Principal" id="principalHeaderImage"/>
+              <img alt="Principal" id="principalHeaderImage" />
 
               <span class="online-dot"></span>
             </div>
 
             <div class="principal-details">
-               <h4 id="principalHeaderName">Loading…</h4>
+              <h4 id="principalHeaderName">Loading…</h4>
 
               <p id="principalHeaderRole">Principal</p>
             </div>
@@ -198,7 +203,8 @@
             <p>
               <strong>Note:</strong>
               To update your profile information, please contact
-              <span id="schoolNameForNotice">the school</span>'s board administrator.
+              <span id="schoolNameForNotice">the school</span>'s board
+              administrator.
             </p>
           </div>
 
@@ -341,7 +347,14 @@
                   </tr>
                 </thead>
 
-                <tbody><tr><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody>
+                <tbody>
+                  <tr>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                  </tr>
+                </tbody>
               </table>
             </div>
           </section>
@@ -356,9 +369,33 @@
       lucide.createIcons();
     </script>
     <style>
-      .profile-management-shortcuts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
-      .profile-management-shortcuts a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 15px;border:1px solid #d4e5d5;border-radius:10px;background:#f5faf5;color:#2e7d32;text-decoration:none;font-weight:650;font-size:14px;transition:.18s ease}
-      .profile-management-shortcuts a:hover{background:#2e7d32;color:#fff;transform:translateY(-1px)}
+      .profile-management-shortcuts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 0 0 16px;
+      }
+      .profile-management-shortcuts a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        padding: 0 15px;
+        border: 1px solid #d4e5d5;
+        border-radius: 10px;
+        background: #f5faf5;
+        color: #2e7d32;
+        text-decoration: none;
+        font-weight: 650;
+        font-size: 14px;
+        transition: 0.18s ease;
+      }
+      .profile-management-shortcuts a:hover {
+        background: #2e7d32;
+        color: #fff;
+        transform: translateY(-1px);
+      }
     </style>
+    <script src="./js/sidebar-nav.js"></script>
   </body>
 </html>

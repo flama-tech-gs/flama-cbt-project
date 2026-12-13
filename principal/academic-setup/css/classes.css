@@ -151,6 +151,18 @@ button {
   justify-content: space-between;
   gap: 20px;
   min-height: 52px;
+  padding-right: 50px;
+}
+
+.page-header > div:first-child {
+  min-width: 0;
+}
+
+.page-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-shrink: 0;
 }
 
 .page-header h1 {
@@ -627,8 +639,6 @@ button {
   }
 
   .principal-profile {
-    top: 16px;
-    right: 15px;
     gap: 8px;
   }
 
@@ -649,6 +659,18 @@ button {
     align-items: flex-start;
     flex-direction: column;
     gap: 14px;
+    padding-right: 0;
+  }
+
+  .principal-profile {
+    top: 16px;
+    right: 15px;
+  }
+
+  .page-header-actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 16px;
   }
 
   .page-header h1 {
@@ -716,10 +738,6 @@ button {
 
   .profile-info p {
     font-size: 9px;
-  }
-
-  .principal-profile {
-    right: 10px;
   }
 
   .mobile-menu-btn {

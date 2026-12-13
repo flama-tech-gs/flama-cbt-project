@@ -22,8 +22,8 @@
     <link rel="stylesheet" href="../css/styles.css" />
 
     <link rel="stylesheet" href="./css/teachers.css" />
-      <script src="../../backend/portalAccessGuard.js"></script>
-  <script src="../js/notifications.js"></script>
+    <script src="../../backend/portalAccessGuard.js"></script>
+    <script src="../js/notifications.js"></script>
   </head>
 
   <body>
@@ -105,6 +105,11 @@
               <i data-lucide="building-2"></i>
 
               <span>Departments</span>
+            </a>
+
+            <a href="./academic-setup/academic-setup.html" class="nav-link">
+              <i data-lucide="calendar-days"></i>
+              <span>Academic Setup</span>
             </a>
 
             <a
@@ -210,34 +215,93 @@ DEPARTMENT ACCORDIONS
       </main>
     </div>
 
-    <dialog class="teacher-action-dialog" id="teacherActionDialog" aria-labelledby="teacherActionTitle">
+    <dialog
+      class="teacher-action-dialog"
+      id="teacherActionDialog"
+      aria-labelledby="teacherActionTitle"
+    >
       <div class="teacher-action-dialog__content">
         <div class="teacher-action-dialog__header">
-          <span class="teacher-action-dialog__icon" aria-hidden="true" data-lucide="user-round-cog"></span>
-          <div><h2 id="teacherActionTitle">Update teacher account</h2><p id="teacherActionDescription"></p></div>
+          <span
+            class="teacher-action-dialog__icon"
+            aria-hidden="true"
+            data-lucide="user-round-cog"
+          ></span>
+          <div>
+            <h2 id="teacherActionTitle">Update teacher account</h2>
+            <p id="teacherActionDescription"></p>
+          </div>
         </div>
         <label class="teacher-password-field" id="teacherPasswordField" hidden>
           <span>New password</span>
-          <input id="newTeacherPassword" type="password" minlength="6" maxlength="128" autocomplete="new-password" placeholder="Enter a new password">
+          <input
+            id="newTeacherPassword"
+            type="password"
+            minlength="6"
+            maxlength="128"
+            autocomplete="new-password"
+            placeholder="Enter a new password"
+          />
         </label>
-        <p class="teacher-action-error" id="teacherActionError" role="alert" hidden></p>
+        <p
+          class="teacher-action-error"
+          id="teacherActionError"
+          role="alert"
+          hidden
+        ></p>
         <div class="teacher-action-dialog__actions">
-          <button class="teacher-dialog-button" id="cancelTeacherAction" type="button">Cancel</button>
-          <button class="teacher-dialog-button teacher-dialog-button--primary" id="confirmTeacherAction" type="button">Yes, continue</button>
+          <button
+            class="teacher-dialog-button"
+            id="cancelTeacherAction"
+            type="button"
+          >
+            Cancel
+          </button>
+          <button
+            class="teacher-dialog-button teacher-dialog-button--primary"
+            id="confirmTeacherAction"
+            type="button"
+          >
+            Yes, continue
+          </button>
         </div>
       </div>
     </dialog>
 
-    <dialog class="teacher-action-dialog" id="teacherActionSuccessDialog" aria-labelledby="teacherActionSuccessTitle">
+    <dialog
+      class="teacher-action-dialog"
+      id="teacherActionSuccessDialog"
+      aria-labelledby="teacherActionSuccessTitle"
+    >
       <div class="teacher-action-dialog__content">
         <div class="teacher-action-dialog__header">
-          <span class="teacher-action-dialog__icon teacher-action-dialog__icon--success" aria-hidden="true" data-lucide="circle-check"></span>
-          <div><h2 id="teacherActionSuccessTitle">Update complete</h2><p id="teacherActionSuccessMessage"></p></div>
+          <span
+            class="teacher-action-dialog__icon teacher-action-dialog__icon--success"
+            aria-hidden="true"
+            data-lucide="circle-check"
+          ></span>
+          <div>
+            <h2 id="teacherActionSuccessTitle">Update complete</h2>
+            <p id="teacherActionSuccessMessage"></p>
+          </div>
         </div>
         <dl class="teacher-action-result" id="teacherActionResultDetails"></dl>
         <div class="teacher-action-dialog__actions">
-          <button class="teacher-dialog-button" id="closeTeacherActionSuccess" type="button">Close</button>
-          <button class="teacher-dialog-button teacher-dialog-button--primary" id="copyTeacherActionValue" type="button" hidden>Copy staff ID</button>
+          <button
+            class="teacher-dialog-button"
+            id="closeTeacherActionSuccess"
+            type="button"
+          >
+            Close
+          </button>
+          <button
+            class="teacher-dialog-button teacher-dialog-button--primary"
+            id="copyTeacherActionValue"
+            type="button"
+            hidden
+          >
+            Copy staff ID
+          </button>
         </div>
       </div>
     </dialog>

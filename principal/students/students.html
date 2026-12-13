@@ -22,8 +22,8 @@
     <link rel="stylesheet" href="../css/styles.css" />
 
     <link rel="stylesheet" href="./css/students.css" />
-      <script src="../../backend/portalAccessGuard.js"></script>
-  <script src="../js/notifications.js"></script>
+    <script src="../../backend/portalAccessGuard.js"></script>
+    <script src="../js/notifications.js"></script>
   </head>
 
   <body>
@@ -105,6 +105,11 @@
               <i data-lucide="building-2"></i>
 
               <span>Departments</span>
+            </a>
+
+            <a href="./academic-setup/academic-setup.html" class="nav-link">
+              <i data-lucide="calendar-days"></i>
+              <span>Academic Setup</span>
             </a>
 
             <a
@@ -229,7 +234,12 @@ RESET ACCESS CODE MODAL
 ========================================== -->
 
     <div class="modal-overlay" id="resetModal" aria-hidden="true">
-      <div class="reset-modal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+      <div
+        class="reset-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="resetModalTitle"
+      >
         <div class="reset-icon">
           <i data-lucide="rotate-cw"></i>
         </div>
@@ -238,8 +248,8 @@ RESET ACCESS CODE MODAL
 
         <p class="reset-text">
           A new temporary password will be generated for this student. Their
-          current password will stop working immediately. Their admission
-          number will stay the same.
+          current password will stop working immediately. Their admission number
+          will stay the same.
         </p>
 
         <div class="reset-info">
@@ -279,7 +289,13 @@ RESET ACCESS CODE MODAL
         aria-modal="true"
         aria-labelledby="actionDialogTitle"
       >
-        <div class="action-dialog-icon" id="actionDialogIcon" aria-hidden="true">✓</div>
+        <div
+          class="action-dialog-icon"
+          id="actionDialogIcon"
+          aria-hidden="true"
+        >
+          ✓
+        </div>
         <h2 id="actionDialogTitle"></h2>
         <p id="actionDialogMessage"></p>
         <div class="action-dialog-details" id="actionDialogDetails"></div>
@@ -288,8 +304,16 @@ RESET ACCESS CODE MODAL
           <select id="actionSelect"></select>
         </label>
         <div class="action-dialog-buttons">
-          <button class="action-dialog-cancel" id="actionCancel" type="button">Cancel</button>
-          <button class="action-dialog-confirm" id="actionConfirm" type="button">Continue</button>
+          <button class="action-dialog-cancel" id="actionCancel" type="button">
+            Cancel
+          </button>
+          <button
+            class="action-dialog-confirm"
+            id="actionConfirm"
+            type="button"
+          >
+            Continue
+          </button>
         </div>
       </section>
     </div>
@@ -300,5 +324,6 @@ RESET ACCESS CODE MODAL
     <script>
       lucide.createIcons();
     </script>
+    <script src="../js/sidebar-nav.js"></script>
   </body>
 </html>

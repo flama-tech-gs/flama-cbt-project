@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Academic Setup - Subjects | Mobayo Academic</title>
     <link rel="stylesheet" href="./css/subjects.css" />
+    <link rel="stylesheet" href="./css/content-container.css" />
+    <link rel="stylesheet" href="./css/setup-tabs.css" />
+    <link rel="stylesheet" href="./css/principal-profile-position.css" />
 
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -200,7 +203,23 @@
 
     <!-- Main Content -->
     <main class="main-content">
-      <div class="content-wrapper">
+      <div class="principal-profile">
+        <div class="profile-image">
+          <img
+            src="../../assets/images/principal.jpg"
+            alt="Principal"
+            onerror="this.style.display = 'none'"
+          />
+          <span class="online-indicator"></span>
+        </div>
+
+        <div class="profile-details">
+          <h3>Dr. Bankole Okonjo</h3>
+          <p>School Principal</p>
+        </div>
+      </div>
+
+      <div class="content-wrapper content-container">
         <!-- Page Header -->
         <header class="page-header">
           <div class="page-heading">
@@ -213,21 +232,6 @@
               + Add Subject
             </button>
 
-            <div class="principal-profile">
-              <div class="profile-image">
-                <img
-                  src="../../assets/images/principal.jpg"
-                  alt="Principal"
-                  onerror="this.style.display = 'none'"
-                />
-                <span class="online-indicator"></span>
-              </div>
-
-              <div class="profile-details">
-                <h3>Dr. Bankole Okonjo</h3>
-                <p>School Principal</p>
-              </div>
-            </div>
           </div>
         </header>
 

@@ -175,7 +175,7 @@ body {
   display: flex;
   align-items: flex-start;
   gap: 45px;
-  margin-right: -195px;
+  margin-right: 50px;
 }
 
 .primary-btn {

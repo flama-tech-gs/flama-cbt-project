@@ -1,0 +1,65 @@
+main.main-content,
+main.academic-main {
+  position: relative;
+}
+
+main.main-content > .principal-profile,
+main.academic-main > .principal-profile {
+  position: absolute;
+  top: 19px;
+  right: 48px;
+  z-index: 3;
+  margin: 0;
+  align-self: auto;
+  padding-top: 0;
+}
+
+/* .content-container > .page-header {
+  padding-right: 50px;
+} */
+
+.page-content .page-heading {
+  padding-right: 270px;
+}
+
+@media (min-width: 801px) {
+  .academic-header {
+    padding-right: 50px;
+  }
+
+  .academic-heading {
+    width: auto;
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .header-actions {
+    position: static;
+    gap: 0;
+    margin-left: 20px;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 1100px) {
+  main.main-content > .principal-profile,
+  main.academic-main > .principal-profile {
+    right: 25px;
+  }
+}
+
+@media (max-width: 800px) {
+  .content-container > .page-header,
+  .page-content .page-heading {
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  main.main-content > .principal-profile,
+  main.academic-main > .principal-profile {
+    top: 16px;
+    right: 15px;
+  }
+}

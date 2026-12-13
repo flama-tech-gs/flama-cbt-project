@@ -1,0 +1,58 @@
+.academic-tabs,
+.setup-tabs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 21px;
+  margin-bottom: 19px;
+}
+
+.academic-tab,
+.tab-btn,
+.setup-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 96px;
+  height: 38px;
+  padding: 0 20px;
+  border-radius: 11px;
+  background: #f0f2f0;
+  color: #444;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: normal;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.academic-tab:first-child,
+.tab-btn:first-child,
+.setup-tab:first-child {
+  min-width: 160px;
+}
+
+.academic-tab.active,
+.tab-btn.active,
+.setup-tab.active {
+  background: #2e8038;
+  color: #fff;
+  font-weight: 600;
+}
+
+.academic-tab:hover:not(.active),
+.tab-btn:hover:not(.active),
+.setup-tab:hover:not(.active) {
+  background: #f0f2f0;
+  color: #444;
+}
+
+@media (max-width: 768px) {
+  .academic-tabs,
+  .setup-tabs {
+    overflow-x: auto;
+    padding-bottom: 5px;
+    margin-top: 22px;
+  }
+}
